@@ -10,10 +10,10 @@
   <script>if (location.pathname.endsWith("/index.html")) history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);</script>
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
-  <link rel="stylesheet" href="theme.css?v=8">
+  <link rel="stylesheet" href="theme.css?v=9">
 </head>
 <body class="home">
 
@@ -44,7 +44,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn" href="partager.html">Rejoindre le réseau</a>
-          <a class="btn btn-outline" href="#newsletter">Recevoir les sorties</a>
+          <a class="btn btn-outline" href="#newsletter">Recevoir le catalogue</a>
         </div>
       </div>
       <svg class="ribbon" viewBox="0 0 520 560" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
@@ -81,11 +81,11 @@
 
     <section class="block newsletter band" id="newsletter" aria-labelledby="nl-title">
       <div class="newsletter-intro">
-      <span class="kicker">Réservée aux adhérents · chaque jeudi</span>
-      <h2 id="nl-title">Recevez les sorties autour de chez vous</h2>
-      <p class="block-intro">Visites, patrimoine, concerts, théâtre, marchés, balades, ateliers… On sélectionne pour vous les événements des 10 prochains jours, dans votre zone et selon vos goûts.</p>
+      <span class="kicker">Réservé aux adhérents · chaque mois</span>
+      <h2 id="nl-title">Recevez chaque mois le catalogue des sorties à Avignon</h2>
+      <p class="block-intro">Visites, patrimoine, concerts, théâtre, marchés, balades, ateliers : tous les événements à venir que nous recensons à Avignon et aux alentours, réunis dans un PDF à télécharger et mis à jour chaque mois. Les adhérents reçoivent le lien par mail.</p>
       <div class="membership">
-        <p><strong>Un avantage des adhérents de l'association.</strong> Votre adhésion soutient aussi nos portraits, nos interviews et nos podcasts.</p>
+        <p>Votre adhésion aux Événements de France soutient aussi nos portraits, nos interviews et nos podcasts. On vous en donne des nouvelles dans chaque envoi.</p>
         <p class="membership-price">Adhésion annuelle <strong>10 €</strong></p>
       </div>
       </div>
@@ -101,14 +101,6 @@
             <input id="nl-ville" type="text" autocomplete="off" placeholder="Avignon, Nîmes, Apt…" required>
             <ul class="suggestions" id="nl-suggest" hidden></ul>
           </div>
-          <div class="field">
-            <label for="nl-rayon">Autour de</label>
-            <select id="nl-rayon">
-              <option value="10">10 km</option>
-              <option value="25" selected>25 km</option>
-              <option value="50">50 km</option>
-            </select>
-          </div>
         </div>
 
         <fieldset class="adhesion">
@@ -119,14 +111,9 @@
           </div>
         </fieldset>
 
-        <fieldset class="interests">
-          <legend class="field"><strong>Ce qui vous intéresse</strong> <span class="hint">(laissez vide pour tout recevoir)</span></legend>
-          <div class="chips" id="nl-chips"></div>
-        </fieldset>
-
         <label class="consent">
           <input type="checkbox" id="nl-consent" required>
-          <span>J'accepte de recevoir la newsletter réservée aux adhérents des Événements de France. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail.</span>
+          <span>J'accepte de recevoir chaque mois le catalogue et les nouvelles des Événements de France, réservés aux adhérents. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail.</span>
         </label>
 
         <button class="btn" type="submit" id="nl-submit">J'adhère et je m'inscris</button>
@@ -230,12 +217,6 @@
   <script>
     document.getElementById("annonceurs").innerHTML = ANNONCEUR_HTML;
 
-    // Centres d'intérêt : les catégories de la table des événements.
-    const CATEGORIES = ["Tourisme", "Patrimoine", "Visites guidées", "Musique", "Théâtre", "Cinéma", "Art et création", "Lecture", "Histoire",
-      "Gastronomie", "Nature", "Sport", "Jeux", "Sciences", "Loisirs", "En famille"];
-    document.getElementById("nl-chips").innerHTML = CATEGORIES.map((c) =>
-      `<label class="chip"><input type="checkbox" value="${c}"><span>${c}</span></label>`).join("");
-
     // Ville : autocomplétion avec l'API publique des communes (geo.api.gouv.fr).
     const ville = document.getElementById("nl-ville");
     const suggest = document.getElementById("nl-suggest");
@@ -292,13 +273,12 @@
       msg.className = "form-msg err";
       if (!email.checkValidity() || !email.value) return (msg.textContent = "Indiquez une adresse e-mail valide.");
       if (!choisie) return (msg.textContent = "Choisissez votre ville dans la liste.");
-      if (!document.getElementById("nl-consent").checked) return (msg.textContent = "Cochez la case pour accepter de recevoir la newsletter.");
-      const rayon = document.getElementById("nl-rayon").value;
+      if (!document.getElementById("nl-consent").checked) return (msg.textContent = "Cochez la case pour accepter de recevoir le catalogue.");
       msg.className = "form-msg ok";
       const nouveau = document.querySelector('input[name="nl-adh"]:checked').value === "nouveau";
       msg.textContent = nouveau
-        ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque jeudi les sorties à moins de ${rayon} km de ${choisie.nom}. (Aperçu : aucun paiement ni e-mail.)`
-        : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque jeudi les sorties à moins de ${rayon} km de ${choisie.nom}. (Aperçu : aucun e-mail n'est envoyé.)`;
+        ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun paiement ni e-mail.)`
+        : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun e-mail n'est envoyé.)`;
     });
   </script>
   <script src="theme.js?v=1"></script>

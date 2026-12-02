@@ -252,7 +252,6 @@ main { padding-top: 0; padding-bottom: 0; }
 }
 
 .newsletter .form-grid { grid-template-columns: 1fr 1fr; }
-.newsletter .form-grid .field:last-child { grid-column: span 2; max-width: 12rem; }
 
 .field label, .field legend, legend.field { font-family: var(--display); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
 legend.field .hint { text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -595,7 +594,6 @@ main + .site-footer { margin-top: clamp(2rem, 5vw, 4rem); }
   .soon-item .side-visual { flex: 0 0 96px; }
   .members { grid-template-columns: 1fr 1fr; }
   .newsletter .form-grid { grid-template-columns: 1fr; }
-  .newsletter .form-grid .field:last-child { grid-column: auto; max-width: none; }
   .share-cta .ribbon { opacity: 0.5; }
   .pillar-icon { width: 120px; height: 102px; }
 }
