@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate HTML
-        run: npx --yes html-validate index.html mentions-legales.html media.html partager.html article.html
+        run: npx --yes html-validate index.html mentions-legales.html media.html partager.html article.html articles.html
 
   deploy:
     needs: lint
@@ -32,7 +32,7 @@ jobs:
       - name: Sync static files to server
         run: |
           rsync -avz --delete \
-            index.html mentions-legales.html media.html partager.html article.html \
-            styles.css home.css theme.css app.js contenus.js theme.js \
+            index.html mentions-legales.html media.html partager.html article.html articles.html \
+            styles.css home.css theme.css app.js contenus.js theme.js articles.js \
             logo.png favicon.png apple-touch-icon.png podcast-impulsion.png robots.txt benoit.jpg jade.jpg \
             "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}/"

@@ -4,10 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Article – Les Événements de France</title>
-  <meta name="robots" content="noindex">
-  <!-- Aucun article publié pour l'instant : les anciens liens d'exemple renvoient vers la page Média.
-       Retirer ce script quand les premiers vrais articles seront en ligne. -->
-  <script>location.replace("media.html");</script>
+  <meta name="description" content="">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="home.css?v=2">
@@ -24,7 +21,8 @@
       <span class="wordmark">Les Événements de France</span>
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
-      <a href="media.html" aria-current="page">Média</a>
+      <a href="media.html">Média</a>
+      <a href="articles.html" aria-current="page">Articles</a>
       <a href="/#newsletter">Newsletter</a>
       <a href="partager.html">Témoigner</a>
       <a class="login-btn" href="https://dashboard.lesevenementsdefrance.fr">Login</a>
@@ -33,30 +31,14 @@
 
   <main>
     <article class="article">
-      <a class="more-link" href="media.html">← Tous les articles</a>
+      <a class="more-link" href="articles.html">← Tous les articles</a>
       <p class="article-kicker"><span class="kicker" id="a-kicker"></span></p>
       <h1 id="a-titre">Article</h1>
       <p class="article-meta" id="a-meta"></p>
-      <div class="card-visual studio" id="a-visuel" aria-hidden="true"></div>
-      <ul class="podcasts plain article-episode" id="a-episode"></ul>
 
       <p><strong id="a-chapo"></strong></p>
 
-      <h2>Les débuts</h2>
-      <p>« Au départ, on n'avait rien prévu. On se retrouvait le dimanche pour jouer ensemble, et un jour le maire nous a demandé si on pouvait animer la fête du village. On a dit oui sans réfléchir. On avait trois morceaux au point, on les a joués quatre fois chacun. Les gens dansaient quand même. »</p>
-      <p>Ce texte est un exemple : il montre la mise en page d'un portrait. Les vrais articles seront écrits avec les personnes interviewées, puis publiés depuis le dashboard.</p>
-
-      <div id="pub-article"></div>
-
-      <blockquote>« Ce qui me fait tenir, c'est de voir quelqu'un sourire alors qu'il ne s'attendait à rien. »</blockquote>
-
-      <h2>Ce qui se passe en coulisses</h2>
-      <p>Les répétitions, les autorisations de la mairie, le camion qu'on emprunte, les bénévoles qui arrivent à 6 heures du matin… On parle rarement de tout ce travail invisible. Ici, c'est ce qu'on veut raconter.</p>
-
-      <h2>Et demain ?</h2>
-      <p>« J'aimerais qu'on transmette tout ça aux plus jeunes. Une association, ça ne vit que si quelqu'un a envie de prendre la suite. »</p>
-
-      <div id="pub-fin"></div>
+      <div id="a-corps"></div>
 
       <div class="article-share">
         <p class="hint">Vous aussi, vous avez une histoire à raconter ?</p>
@@ -75,30 +57,23 @@
 
   <script src="app.js"></script>
   <script src="contenus.js?v=9"></script>
+  <script src="articles.js?v=1"></script>
   <script>
+    // Affiche l'article demandé (article.html?a=<slug>) à partir d'articles.js.
+    // Article inconnu, ou aucun article publié : retour à la liste.
     const slug = new URLSearchParams(location.search).get("a");
-    const c = CONTENUS.find((x) => x.slug === slug) || CONTENUS[0];
-    document.title = c.titre.replace(/[«»]/g, "").trim() + " – Les Événements de France";
-    document.getElementById("a-kicker").textContent = `${c.format} · ${c.lieu}`;
-    document.getElementById("a-titre").textContent = c.titre;
-    document.getElementById("a-meta").textContent = `${c.qui} · ${dateFr(c.date)} · ${c.lecture} de lecture`;
-    const v = document.getElementById("a-visuel");
-    v.classList.add(c.visuel);
-    v.innerHTML = studioSVG(c.initiales) + `<span class="card-format">${c.format}</span><span class="rec-badge"><i></i>Enregistré en studio</span>`;
-    const ep = document.getElementById("a-episode");
-    ep.innerHTML = episodeHTML({
-      titre: "Écouter l'interview en podcast",
-      invite: c.qui.split(",")[0],
-      duree: c.ecoute,
-      initiales: c.initiales,
-      visuel: c.visuel,
-    });
-    ep.querySelector(".episode-cover").innerHTML = studioSVG("");
-    ep.querySelector(".episode-cover").classList.add("studio");
-    activerLecteurs(ep);
-    document.getElementById("pub-article").innerHTML = pubCarreHTML(PUBS.native).replace("ad-square", "ad-square ad-inline");
-    document.getElementById("pub-fin").innerHTML = pubBanniereHTML();
-    document.getElementById("a-chapo").textContent = c.extrait;
+    const a = ARTICLES.find((x) => x.slug === slug);
+    if (!a) {
+      location.replace("articles.html");
+    } else {
+      document.title = `${a.titre} – Les Événements de France`;
+      document.querySelector('meta[name="description"]').setAttribute("content", a.chapo || "");
+      document.getElementById("a-kicker").innerHTML = rubriqueArticle(a);
+      document.getElementById("a-titre").textContent = a.titre;
+      document.getElementById("a-meta").innerHTML = metaArticle(a);
+      document.getElementById("a-chapo").textContent = a.chapo || "";
+      document.getElementById("a-corps").innerHTML = articleCorpsHTML(a);
+    }
   </script>
   <script src="theme.js?v=1"></script>
 </body>

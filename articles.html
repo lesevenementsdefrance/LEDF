@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles – Les Événements de France</title>
+  <meta name="description" content="Les articles des Événements de France : portraits, interviews et reportages sur celles et ceux qui font vivre le tourisme, la culture et les loisirs.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
+  <link rel="stylesheet" href="theme.css?v=8">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="logo.png" alt="" width="40" height="40">
+      <span class="wordmark">Les Événements de France</span>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="media.html">Média</a>
+      <a href="articles.html" aria-current="page">Articles</a>
+      <a href="/#newsletter">Newsletter</a>
+      <a href="partager.html">Témoigner</a>
+      <a class="login-btn" href="https://dashboard.lesevenementsdefrance.fr">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="kicker">Les articles</span><span class="soon-tag" id="badge-bientot" hidden>Bientôt</span>
+      <h1>Articles</h1>
+      <p class="lead">Portraits, interviews et reportages : les histoires de celles et ceux qui font vivre le tourisme, la culture et les loisirs près de chez vous.</p>
+    </section>
+
+    <section class="block" aria-labelledby="liste-title">
+      <h2 id="liste-title" class="h2-gap">Derniers articles</h2>
+      <ul class="cards" id="liste"></ul>
+      <div class="soon-cta" id="vide" hidden>
+        <p><strong>Les premiers articles sont en préparation.</strong> Vous avez une histoire à raconter ? Elle pourrait être la première.</p>
+        <a class="btn" href="partager.html">Proposer mon histoire</a>
+      </div>
+    </section>
+
+    <section class="block share-cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Et si le prochain article parlait de vous&nbsp;?</h2>
+      <p>Racontez-nous votre histoire en quelques minutes. On vous recontacte pour en parler.</p>
+      <a class="btn btn-light" href="partager.html">Je veux partager mon expérience</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      &copy; <span id="year"></span> Les Événements de France
+      &middot; Association loi 1901
+      &middot; <a href="mentions-legales.html">Mentions légales</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="articles.js?v=1"></script>
+  <script>
+    // Liste des articles publiés (articles.js). Sans article : on annonce les premiers, sans faux contenu.
+    const liste = document.getElementById("liste");
+    if (ARTICLES.length) {
+      liste.innerHTML = ARTICLES.map(articleCarteHTML).join("");
+    } else {
+      liste.hidden = true;
+      document.getElementById("liste-title").textContent = "Bientôt ici";
+      document.getElementById("vide").hidden = false;
+      document.getElementById("badge-bientot").hidden = false;
+    }
+  </script>
+  <script src="theme.js?v=1"></script>
+</body>
+</html>
