@@ -130,12 +130,12 @@ const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentCo
 function episodeHTML(p) {
   return `
     <li class="episode">
-      <img class="episode-cover" src="podcast-impulsion.png" alt="" aria-hidden="true">
+      <img class="episode-cover" src="podcast-impulsion.png" alt="" width="1151" height="757" loading="lazy" decoding="async">
       <div class="episode-info">
         <p class="episode-title">${p.titre}</p>
         <p class="episode-meta">${p.invite} · ${p.duree}</p>
         <div class="player">
-          <button class="play" type="button" aria-label="Écouter (aperçu)">${PLAY}</button>
+          <button class="play" type="button" aria-label="Écouter (aperçu)" aria-pressed="false">${PLAY}</button>
           <div class="bar"><span></span></div>
         </div>
       </div>
@@ -147,6 +147,7 @@ function activerLecteurs(root) {
   root.querySelectorAll(".episode").forEach((ep) => {
     const btn = ep.querySelector(".play");
     const bar = ep.querySelector(".bar span");
+    if (!btn || !bar) return;
     let timer = null;
     let pct = 0;
     btn.addEventListener("click", () => {
@@ -154,9 +155,11 @@ function activerLecteurs(root) {
         clearInterval(timer);
         timer = null;
         btn.innerHTML = PLAY;
+        btn.setAttribute("aria-pressed", "false");
         return;
       }
       btn.innerHTML = PAUSE;
+      btn.setAttribute("aria-pressed", "true");
       timer = setInterval(() => {
         pct = (pct + 0.5) % 100;
         bar.style.width = pct + "%";

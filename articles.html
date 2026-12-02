@@ -3,16 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Articles – Les Événements de France</title>
-  <meta name="description" content="Les articles des Événements de France : portraits, interviews et reportages sur celles et ceux qui font vivre le tourisme, la culture et les loisirs.">
+  <title>Articles · Les Événements de France</title>
+  <meta name="description" content="Portraits, interviews et reportages : les histoires de celles et ceux qui font vivre le tourisme, la culture et les loisirs près de chez vous.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="home.css?v=2">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
-  <link rel="stylesheet" href="theme.css?v=8">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="canonical" href="https://lesevenementsdefrance.fr/articles.html">
+  <meta name="theme-color" content="#7b2ff7">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Les Événements de France">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Articles · Les Événements de France">
+  <meta property="og:description" content="Portraits, interviews et reportages : les histoires de celles et ceux qui font vivre le tourisme, la culture et les loisirs près de chez vous.">
+  <meta property="og:url" content="https://lesevenementsdefrance.fr/articles.html">
+  <meta property="og:image" content="https://lesevenementsdefrance.fr/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Les Événements de France : logo, ruban multicolore sur fond violet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Articles · Les Événements de France">
+  <meta name="twitter:description" content="Portraits, interviews et reportages : les histoires de celles et ceux qui font vivre le tourisme, la culture et les loisirs près de chez vous.">
+  <meta name="twitter:image" content="https://lesevenementsdefrance.fr/og-image.png">
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <div class="bg-blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 
   <header class="site-header">
@@ -29,7 +49,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenu" tabindex="-1">
     <section class="hero">
       <span class="kicker">Les articles</span><span class="soon-tag" id="badge-bientot" hidden>Bientôt</span>
       <h1>Articles</h1>
@@ -57,6 +77,7 @@
       &copy; <span id="year"></span> Les Événements de France
       &middot; Association loi 1901
       &middot; <a href="mentions-legales.html">Mentions légales</a>
+      &middot; <a href="confidentialite.html">Confidentialité</a>
     </p>
   </footer>
 
@@ -65,15 +86,18 @@
   <script>
     // Liste des articles publiés (articles.js). Sans article : on annonce les premiers, sans faux contenu.
     const liste = document.getElementById("liste");
-    if (ARTICLES.length) {
+    if (liste && ARTICLES.length) {
       liste.innerHTML = ARTICLES.map(articleCarteHTML).join("");
     } else {
-      liste.hidden = true;
-      document.getElementById("liste-title").textContent = "Bientôt ici";
-      document.getElementById("vide").hidden = false;
-      document.getElementById("badge-bientot").hidden = false;
+      if (liste) liste.hidden = true;
+      const titre = document.getElementById("liste-title");
+      if (titre) titre.textContent = "Bientôt ici";
+      const vide = document.getElementById("vide");
+      if (vide) vide.hidden = false;
+      const badge = document.getElementById("badge-bientot");
+      if (badge) badge.hidden = false;
     }
   </script>
-  <script src="theme.js?v=1"></script>
+  <script src="theme.js?v=2"></script>
 </body>
 </html>
