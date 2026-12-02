@@ -891,11 +891,6 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.top-main .newsletter .form-grid .field:last-child {
-  grid-column: span 2;
-  max-width: 12rem;
-}
-
 .top-side {
   position: sticky;
   top: 1.5rem;
@@ -986,10 +981,6 @@
 @media (max-width: 560px) {
   .top-main .newsletter .form-grid {
     grid-template-columns: 1fr;
-  }
-  .top-main .newsletter .form-grid .field:last-child {
-    grid-column: auto;
-    max-width: none;
   }
 }
 
