@@ -7,6 +7,17 @@
     window.addEventListener("scroll", maj, { passive: true });
   }
 
+  // Bandeau défilant : bouton pause/lecture (WCAG 2.2.2 : tout mouvement de plus de 5 s doit pouvoir être arrêté).
+  const bandeau = document.querySelector(".marquee");
+  const bouton = document.querySelector(".marquee-toggle");
+  if (bandeau && bouton) {
+    bouton.addEventListener("click", () => {
+      const pause = bandeau.classList.toggle("paused");
+      bouton.textContent = pause ? "Lecture" : "Pause";
+      bouton.setAttribute("aria-label", pause ? "Lecture du bandeau défilant" : "Mettre en pause le bandeau défilant");
+    });
+  }
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
   document.documentElement.classList.add("js-reveal");

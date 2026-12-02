@@ -3,15 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Partager mon expérience – Les Événements de France</title>
+  <title>Partager mon expérience · Les Événements de France</title>
+  <meta name="description" content="Vous organisez, animez ou créez des événements ? Racontez votre histoire en quelques minutes : un membre de l'équipe vous recontacte pour une interview.">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=7">
   <link rel="stylesheet" href="home.css?v=2">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
-  <link rel="stylesheet" href="theme.css?v=8">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="canonical" href="https://lesevenementsdefrance.fr/partager.html">
+  <meta name="theme-color" content="#7b2ff7">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Les Événements de France">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Partager mon expérience · Les Événements de France">
+  <meta property="og:description" content="Vous organisez, animez ou créez des événements ? Racontez votre histoire en quelques minutes : un membre de l'équipe vous recontacte pour une interview.">
+  <meta property="og:url" content="https://lesevenementsdefrance.fr/partager.html">
+  <meta property="og:image" content="https://lesevenementsdefrance.fr/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Les Événements de France : logo, ruban multicolore sur fond violet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Partager mon expérience · Les Événements de France">
+  <meta name="twitter:description" content="Vous organisez, animez ou créez des événements ? Racontez votre histoire en quelques minutes : un membre de l'équipe vous recontacte pour une interview.">
+  <meta name="twitter:image" content="https://lesevenementsdefrance.fr/og-image.png">
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <div class="bg-blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 
   <header class="site-header">
@@ -28,31 +49,32 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenu" tabindex="-1">
     <div class="share-page">
       <span class="kicker">Témoigner</span>
       <h1>Partagez votre expérience</h1>
       <p class="lead">Vous organisez, animez, créez ou participez à la vie touristique, culturelle ou de loisirs ? On veut vous connaître. Quelques minutes de discussion, puis un membre de l'équipe vous recontacte.</p>
 
-      <ol class="steps" id="steps">
-        <li class="current">1. Votre e-mail</li>
+      <ol class="steps" id="steps" aria-label="Étapes">
+        <li class="current" aria-current="step">1. Votre e-mail</li>
         <li>2. Confirmation</li>
         <li>3. On fait connaissance</li>
       </ol>
 
       <!-- Étape 1 : création du compte -->
-      <form class="panel" id="etape1" novalidate>
+      <form class="panel" id="etape1" novalidate aria-label="Votre e-mail">
+        <p class="hint">Tous les champs sont obligatoires.</p>
         <div class="field">
           <label for="p-prenom">Votre prénom</label>
-          <input id="p-prenom" type="text" autocomplete="given-name" required>
+          <input id="p-prenom" type="text" autocomplete="given-name" required aria-required="true">
         </div>
         <div class="field">
           <label for="p-email">Votre e-mail</label>
-          <input id="p-email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required>
+          <input id="p-email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required aria-required="true">
         </div>
         <label class="consent">
-          <input type="checkbox" id="p-consent" required>
-          <span>J'accepte que Les Événements de France conservent mes informations et cette discussion pour me recontacter au sujet d'une interview ou d'un article. Je peux demander leur suppression à tout moment.</span>
+          <input type="checkbox" id="p-consent" required aria-required="true">
+          <span>J'accepte que Les Événements de France conservent mes informations et cette discussion pour me recontacter au sujet d'une interview ou d'un article. Je peux demander leur suppression à tout moment. <a href="confidentialite.html">En savoir plus sur vos données</a>.</span>
         </label>
         <button class="btn" type="submit">Recevoir mon lien de connexion</button>
         <p class="hint hint-after">Pas de mot de passe : on vous envoie un lien par e-mail. Il sert aussi à revenir plus tard reprendre la discussion.</p>
@@ -61,7 +83,7 @@
 
       <!-- Étape 2 : lien envoyé -->
       <div class="panel" id="etape2" hidden>
-        <h2 class="panel-title">Vérifiez votre boîte mail 📬</h2>
+        <h2 class="panel-title" id="etape2-titre" tabindex="-1">Vérifiez votre boîte mail <span aria-hidden="true">📬</span></h2>
         <p>Un lien de connexion vient d'être envoyé à <strong id="p-email-aff"></strong>. Cliquez dessus pour commencer la discussion.</p>
         <p class="hint">Aperçu : aucun e-mail n'est envoyé. Le bouton ci-dessous fait comme si vous aviez cliqué sur le lien.</p>
         <button class="btn" type="button" id="simuler">Simuler le clic sur le lien</button>
@@ -74,8 +96,8 @@
             <img src="logo.png" alt="" width="32" height="32">
             <div>Léo, de l'équipe des Événements de France<small>Assistant IA · un humain lit chaque échange</small></div>
           </div>
-          <div class="chat-log" id="log" aria-live="polite"></div>
-          <div class="quick" id="quick"></div>
+          <div class="chat-log" id="log" role="log" aria-live="polite" aria-label="Conversation avec Léo" tabindex="0"></div>
+          <div class="quick" id="quick" role="group" aria-label="Réponses suggérées"></div>
           <form class="chat-form" id="chat-form">
             <label for="chat-input" class="sr-only">Votre message</label>
             <input id="chat-input" type="text" autocomplete="off" placeholder="Écrivez votre réponse…">
@@ -96,36 +118,56 @@
       &copy; <span id="year"></span> Les Événements de France
       &middot; Association loi 1901
       &middot; <a href="mentions-legales.html">Mentions légales</a>
+      &middot; <a href="confidentialite.html">Confidentialité</a>
     </p>
   </footer>
 
   <script src="app.js"></script>
-  <script src="contenus.js?v=9"></script>
+  <script src="contenus.js?v=10"></script>
   <script>
     const steps = document.querySelectorAll("#steps li");
     function etape(n) {
       [1, 2, 3].forEach((i) => (document.getElementById("etape" + i).hidden = i !== n));
       steps.forEach((li, i) => {
         li.className = i + 1 < n ? "done" : i + 1 === n ? "current" : "";
+        if (i + 1 === n) li.setAttribute("aria-current", "step");
+        else li.removeAttribute("aria-current");
       });
     }
 
     let prenom = "";
 
+    // Erreur : message annoncé (role=status), champ marqué invalide, relié au message, et focus dessus.
+    const pMsg = document.getElementById("p-msg");
+    const pChamps = ["p-prenom", "p-email", "p-consent"].map((id) => document.getElementById(id));
+    function erreur(champ, texte) {
+      pMsg.textContent = texte;
+      champ.setAttribute("aria-invalid", "true");
+      champ.setAttribute("aria-describedby", "p-msg");
+      champ.focus();
+    }
+    pChamps.forEach((c) => c.addEventListener("input", () => {
+      c.removeAttribute("aria-invalid");
+      c.removeAttribute("aria-describedby");
+    }));
+
     document.getElementById("etape1").addEventListener("submit", (e) => {
       e.preventDefault();
-      const msg = document.getElementById("p-msg");
       const email = document.getElementById("p-email");
+      pChamps.forEach((c) => { c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); });
+      pMsg.textContent = "";
       prenom = document.getElementById("p-prenom").value.trim();
-      if (!prenom) return (msg.textContent = "Indiquez votre prénom.");
-      if (!email.value || !email.checkValidity()) return (msg.textContent = "Indiquez une adresse e-mail valide.");
-      if (!document.getElementById("p-consent").checked) return (msg.textContent = "Cochez la case pour continuer.");
+      if (!prenom) return erreur(pChamps[0], "Indiquez votre prénom.");
+      if (!email.value || !email.checkValidity()) return erreur(email, "Indiquez une adresse e-mail valide.");
+      if (!document.getElementById("p-consent").checked) return erreur(pChamps[2], "Cochez la case pour continuer.");
       document.getElementById("p-email-aff").textContent = email.value;
       etape(2);
+      document.getElementById("etape2-titre").focus();
     });
 
     document.getElementById("simuler").addEventListener("click", () => {
       etape(3);
+      document.getElementById("chat-input").focus();
       demarrer();
     });
 
@@ -150,7 +192,14 @@
     function bulle(texte, qui) {
       const d = document.createElement("div");
       d.className = "msg " + qui;
-      d.textContent = texte;
+      if (!qui.includes("typing")) {
+        const who = document.createElement("span");
+        who.className = "sr-only";
+        who.textContent = qui === "me" ? "Vous : " : "Léo : ";
+        d.append(who, texte);
+      } else {
+        d.textContent = texte;
+      }
       log.appendChild(d);
       log.scrollTop = log.scrollHeight;
       return d;
@@ -161,7 +210,11 @@
       const t = bulle("Léo écrit…", "bot typing");
       setTimeout(() => {
         t.className = "msg bot";
-        t.textContent = texte;
+        t.textContent = "";
+        const who = document.createElement("span");
+        who.className = "sr-only";
+        who.textContent = "Léo : ";
+        t.append(who, texte);
         log.scrollTop = log.scrollHeight;
         (choix || []).forEach((c) => {
           const b = document.createElement("button");
@@ -170,7 +223,7 @@
           b.addEventListener("click", () => repondre(c));
           quick.appendChild(b);
         });
-        input.focus();
+        if (!input.disabled) input.focus();
       }, 700);
     }
 
@@ -217,6 +270,6 @@
       repondre(v);
     });
   </script>
-  <script src="theme.js?v=1"></script>
+  <script src="theme.js?v=2"></script>
 </body>
 </html>

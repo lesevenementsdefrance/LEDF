@@ -1,1 +1,2 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+const anneeEl = document.getElementById("year");
+if (anneeEl) anneeEl.textContent = new Date().getFullYear();

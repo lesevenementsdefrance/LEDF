@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les Événements de France</title>
-  <meta name="description" content="Tourisme, culture et loisirs : les sorties près de chez vous, les lieux à découvrir, et les histoires de celles et ceux qui les font vivre.">
+  <title>Les Événements de France · Tourisme, culture et loisirs à Avignon</title>
+  <meta name="description" content="Association avignonnaise : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
   <link rel="canonical" href="https://lesevenementsdefrance.fr/">
   <!-- Une seule adresse pour l'accueil : « /index.html » est remplacé par « / » dans la barre d'adresse. -->
   <script>if (location.pathname.endsWith("/index.html")) history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);</script>
@@ -13,9 +13,67 @@
   <link rel="stylesheet" href="home.css?v=3">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
-  <link rel="stylesheet" href="theme.css?v=9">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <meta name="theme-color" content="#7b2ff7">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Les Événements de France">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Les Événements de France · Tourisme, culture et loisirs à Avignon">
+  <meta property="og:description" content="Association avignonnaise : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
+  <meta property="og:url" content="https://lesevenementsdefrance.fr/">
+  <meta property="og:image" content="https://lesevenementsdefrance.fr/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Les Événements de France : logo, ruban multicolore sur fond violet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Les Événements de France · Tourisme, culture et loisirs à Avignon">
+  <meta name="twitter:description" content="Association avignonnaise : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
+  <meta name="twitter:image" content="https://lesevenementsdefrance.fr/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "@id": "https://lesevenementsdefrance.fr/#organisation",
+      "name": "Les Événements de France",
+      "alternateName": "Les Évènements de France",
+      "url": "https://lesevenementsdefrance.fr/",
+      "logo": "https://lesevenementsdefrance.fr/logo.png",
+      "image": "https://lesevenementsdefrance.fr/og-image.png",
+      "email": "lesevenementsdefrance@gmail.com",
+      "description": "Association loi 1901 qui met en relation les acteurs du tourisme, de la culture et des loisirs, organise des événements et raconte leurs histoires.",
+      "areaServed": {
+        "@type": "City",
+        "name": "Avignon"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3 rue Portail Bienson",
+        "postalCode": "84000",
+        "addressLocality": "Avignon",
+        "addressCountry": "FR"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lesevenementsdefrance.fr/#website",
+      "url": "https://lesevenementsdefrance.fr/",
+      "name": "Les Événements de France",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://lesevenementsdefrance.fr/#organisation"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body class="home">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <header class="site-header">
     <a class="brand" href="/">
@@ -31,7 +89,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenu" tabindex="-1">
     <section class="hero">
       <div class="hero-text">
         <span class="kicker">Association · Tourisme · Culture · Loisirs</span>
@@ -90,16 +148,21 @@
       </div>
       </div>
 
-      <form id="nl-form" novalidate>
+      <form id="nl-form" novalidate aria-labelledby="nl-title">
+        <p class="hint">Tous les champs sont obligatoires.</p>
         <div class="form-grid">
           <div class="field">
             <label for="nl-email">Votre e-mail</label>
-            <input id="nl-email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required>
+            <input id="nl-email" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required aria-required="true">
           </div>
           <div class="field">
             <label for="nl-ville">Votre ville</label>
-            <input id="nl-ville" type="text" autocomplete="off" placeholder="Avignon, Nîmes, Apt…" required>
-            <ul class="suggestions" id="nl-suggest" hidden></ul>
+            <!-- Motif ARIA 1.2 « combobox » sur un champ de saisie avec liste d'autocomplétion : un <select> ne convient pas. -->
+            <input id="nl-ville" type="text" autocomplete="off" placeholder="Avignon, Nîmes, Apt…" required aria-required="true" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nl-suggest" aria-describedby="nl-ville-aide">
+            <span class="sr-only" id="nl-ville-aide">Saisissez au moins 2 lettres ou un code postal, puis choisissez une commune dans la liste.</span>
+            <!-- [html-validate-disable-next prefer-native-element -- autocomplétion avec saisie libre] -->
+            <ul class="suggestions" id="nl-suggest" role="listbox" aria-label="Communes suggérées" hidden></ul>
+            <span class="sr-only" id="nl-suggest-info" role="status" aria-live="polite"></span>
           </div>
         </div>
 
@@ -112,8 +175,8 @@
         </fieldset>
 
         <label class="consent">
-          <input type="checkbox" id="nl-consent" required>
-          <span>J'accepte de recevoir chaque mois le catalogue et les nouvelles des Événements de France, réservés aux adhérents. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail.</span>
+          <input type="checkbox" id="nl-consent" required aria-required="true">
+          <span>J'accepte de recevoir chaque mois le catalogue et les nouvelles des Événements de France, réservés aux adhérents. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail. <a href="confidentialite.html">En savoir plus sur vos données</a>.</span>
         </label>
 
         <button class="btn" type="submit" id="nl-submit">J'adhère et je m'inscris</button>
@@ -159,8 +222,8 @@
 
     <section class="block" id="annonceurs"></section>
 
-    <section class="team block">
-      <h2>Le bureau</h2>
+    <section class="team block" aria-labelledby="team-title">
+      <h2 id="team-title">Le bureau</h2>
       <p class="team-intro">Grands fans de Disney et pas très fans des photos, on a préféré se montrer en version dessin animé.</p>
       <ul class="members">
         <li class="member">
@@ -170,7 +233,7 @@
           <q class="member-quote">Chaque événement commence par l'envie de partager.</q>
         </li>
         <li class="member">
-          <img class="avatar" src="benoit.jpg?v=2" alt="Benoit S." width="88" height="88">
+          <img class="avatar" src="benoit.jpg?v=2" alt="" width="88" height="88" loading="lazy" decoding="async">
           <span class="member-name">Benoit S.</span>
           <span class="member-role">Trésorier</span>
           <q class="member-quote">Le meilleur investissement, c'est le temps passé ensemble.</q>
@@ -182,7 +245,7 @@
           <q class="member-quote">La culture se vit mieux à plusieurs.</q>
         </li>
         <li class="member">
-          <img class="avatar" src="jade.jpg" alt="Jade B." width="88" height="88">
+          <img class="avatar" src="jade.jpg" alt="" width="88" height="88" loading="lazy" decoding="async">
           <span class="member-name">Jade B.</span>
           <span class="member-role">Membre du bureau</span>
           <q class="member-quote">Un bon loisir, c'est un souvenir qui se prépare.</q>
@@ -191,96 +254,183 @@
     </section>
   </main>
 
+  <div class="marquee-wrap">
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       <span>Tourisme</span><i>✦</i><span>Culture</span><i>✦</i><span>Loisirs</span><i>✦</i><span>Portraits</span><i>✦</i><span>Podcasts</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Concerts</span><i>✦</i><span>Marchés</span><i>✦</i>
       <span>Tourisme</span><i>✦</i><span>Culture</span><i>✦</i><span>Loisirs</span><i>✦</i><span>Portraits</span><i>✦</i><span>Podcasts</span><i>✦</i><span>Patrimoine</span><i>✦</i><span>Concerts</span><i>✦</i><span>Marchés</span><i>✦</i>
     </div>
   </div>
+  <button class="marquee-toggle" type="button" aria-label="Mettre en pause le bandeau défilant">Pause</button>
+  </div>
 
   <footer class="site-footer">
     <nav class="socials" aria-label="Nos réseaux">
       <a href="#" onclick="return false" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
       <a href="#" onclick="return false" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 3c.3 2.3 1.7 3.8 4 4v3c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3.1a3 3 0 1 0 3 2.9V3z"/></svg></a>
-      <a href="https://www.facebook.com/profile.php?id=61596311075961" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V10H7v4h3v7h4v-7h3l1-4h-4V8.7c0-.5.3-.7 1-.7z"/></svg></a>
-      <a href="https://www.linkedin.com/company/147034907/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.4v1.5c.5-.9 1.7-1.8 3.5-1.8 3.6 0 4.1 2.3 4.1 5.3v6H17.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61596311075961" target="_blank" rel="noopener noreferrer" aria-label="Facebook (s'ouvre dans un nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V10H7v4h3v7h4v-7h3l1-4h-4V8.7c0-.5.3-.7 1-.7z"/></svg></a>
+      <a href="https://www.linkedin.com/company/147034907/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (s'ouvre dans un nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.4v1.5c.5-.9 1.7-1.8 3.5-1.8 3.6 0 4.1 2.3 4.1 5.3v6H17.5v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a>
     </nav>
     <p>
       &copy; <span id="year"></span> Les Événements de France
       &middot; Association loi 1901
       &middot; <a href="mentions-legales.html">Mentions légales</a>
+      &middot; <a href="confidentialite.html">Confidentialité</a>
     </p>
   </footer>
 
   <script src="app.js"></script>
-  <script src="contenus.js?v=9"></script>
+  <script src="contenus.js?v=10"></script>
   <script>
-    document.getElementById("annonceurs").innerHTML = ANNONCEUR_HTML;
+    const annonceurs = document.getElementById("annonceurs");
+    if (annonceurs && typeof ANNONCEUR_HTML !== "undefined") annonceurs.innerHTML = ANNONCEUR_HTML;
 
-    // Ville : autocomplétion avec l'API publique des communes (geo.api.gouv.fr).
-    const ville = document.getElementById("nl-ville");
-    const suggest = document.getElementById("nl-suggest");
-    let choisie = null;
-    let timer = null;
-
-    function fermer() {
-      suggest.hidden = true;
-          }
-
-    function choisir(c) {
-      choisie = c;
-      ville.value = `${c.nom} (${c.codeDepartement})`;
-      fermer();
-    }
-
-    ville.addEventListener("input", () => {
-      choisie = null;
-      clearTimeout(timer);
-      const q = ville.value.trim();
-      if (q.length < 2) return fermer();
-      timer = setTimeout(async () => {
-        const champ = /^\d+$/.test(q) ? "codePostal" : "nom";
-        try {
-          const r = await fetch(`https://geo.api.gouv.fr/communes?${champ}=${encodeURIComponent(q)}&fields=nom,codeDepartement,codesPostaux,centre&boost=population&limit=6`);
-          const liste = await r.json();
-          if (!liste.length) return fermer();
-          suggest.innerHTML = "";
-          liste.forEach((c) => {
-            const li = document.createElement("li");
-            li.innerHTML = `${c.nom} <small>${c.codesPostaux[0] || ""} · ${c.codeDepartement}</small>`;
-            li.addEventListener("mousedown", (e) => { e.preventDefault(); choisir(c); });
-            suggest.appendChild(li);
-          });
-          suggest.hidden = false;
-        } catch {
-          fermer();
-        }
-      }, 200);
-    });
-    ville.addEventListener("blur", fermer);
-
-    // Bouton selon le choix d'adhésion.
-    const submit = document.getElementById("nl-submit");
-    document.querySelectorAll('input[name="nl-adh"]').forEach((r) => r.addEventListener("change", () => {
-      submit.textContent = r.value === "adherent" && r.checked ? "Je m'inscris" : "J'adhère et je m'inscris";
-    }));
-
-    // Envoi simulé : rien n'est enregistré dans cette maquette.
-    document.getElementById("nl-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("nl-msg");
+    const form = document.getElementById("nl-form");
+    if (form) (function () {
       const email = document.getElementById("nl-email");
-      msg.className = "form-msg err";
-      if (!email.checkValidity() || !email.value) return (msg.textContent = "Indiquez une adresse e-mail valide.");
-      if (!choisie) return (msg.textContent = "Choisissez votre ville dans la liste.");
-      if (!document.getElementById("nl-consent").checked) return (msg.textContent = "Cochez la case pour accepter de recevoir le catalogue.");
-      msg.className = "form-msg ok";
-      const nouveau = document.querySelector('input[name="nl-adh"]:checked').value === "nouveau";
-      msg.textContent = nouveau
-        ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun paiement ni e-mail.)`
-        : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun e-mail n'est envoyé.)`;
-    });
+      const ville = document.getElementById("nl-ville");
+      const suggest = document.getElementById("nl-suggest");
+      const info = document.getElementById("nl-suggest-info");
+      const msg = document.getElementById("nl-msg");
+      const consent = document.getElementById("nl-consent");
+      const submit = document.getElementById("nl-submit");
+      let choisie = null;
+      let timer = null;
+      let actif = -1;      // index de l'option active (aria-activedescendant)
+      let requete = 0;     // ignore les réponses périmées
+
+      // Ville : autocomplétion avec l'API publique des communes (geo.api.gouv.fr).
+      // Motif ARIA « combobox » avec liste : flèches, Entrée, Échap.
+      function options() { return suggest ? Array.from(suggest.children) : []; }
+
+      function activer(i) {
+        const opts = options();
+        opts.forEach((o, k) => o.setAttribute("aria-selected", k === i ? "true" : "false"));
+        actif = i;
+        if (i >= 0 && opts[i]) {
+          ville.setAttribute("aria-activedescendant", opts[i].id);
+          opts[i].scrollIntoView({ block: "nearest" });
+        } else {
+          ville.removeAttribute("aria-activedescendant");
+        }
+      }
+
+      function fermer() {
+        suggest.hidden = true;
+        ville.setAttribute("aria-expanded", "false");
+        ville.removeAttribute("aria-activedescendant");
+        actif = -1;
+      }
+
+      function ouvrir() {
+        suggest.hidden = false;
+        ville.setAttribute("aria-expanded", "true");
+      }
+
+      function choisir(c) {
+        choisie = c;
+        ville.value = `${c.nom} (${c.codeDepartement})`;
+        ville.removeAttribute("aria-invalid");
+        fermer();
+        info.textContent = `${ville.value} sélectionnée.`;
+      }
+
+      ville.addEventListener("input", () => {
+        choisie = null;
+        clearTimeout(timer);
+        const q = ville.value.trim();
+        if (q.length < 2) { requete++; info.textContent = ""; return fermer(); }
+        timer = setTimeout(async () => {
+          const moi = ++requete;
+          const champ = /^\d+$/.test(q) ? "codePostal" : "nom";
+          try {
+            const r = await fetch(`https://geo.api.gouv.fr/communes?${champ}=${encodeURIComponent(q)}&fields=nom,codeDepartement,codesPostaux,centre&boost=population&limit=6`);
+            if (!r.ok) throw new Error(r.status);
+            const liste = await r.json();
+            if (moi !== requete) return;
+            if (!liste.length) { info.textContent = "Aucune commune trouvée."; return fermer(); }
+            suggest.innerHTML = "";
+            liste.forEach((c, i) => {
+              const li = document.createElement("li");
+              li.id = `nl-opt-${i}`;
+              li.setAttribute("role", "option");
+              li.setAttribute("aria-selected", "false");
+              li.append(`${c.nom} `);
+              const small = document.createElement("small");
+              small.textContent = `${(c.codesPostaux && c.codesPostaux[0]) || ""} · ${c.codeDepartement}`;
+              li.appendChild(small);
+              li.addEventListener("mousedown", (e) => { e.preventDefault(); choisir(c); });
+              li._commune = c;
+              suggest.appendChild(li);
+            });
+            actif = -1;
+            ville.removeAttribute("aria-activedescendant");
+            ouvrir();
+            info.textContent = `${liste.length} suggestion${liste.length > 1 ? "s" : ""} disponible${liste.length > 1 ? "s" : ""}. Utilisez les flèches haut et bas puis Entrée.`;
+          } catch {
+            if (moi === requete) { info.textContent = ""; fermer(); }
+          }
+        }, 200);
+      });
+
+      ville.addEventListener("keydown", (e) => {
+        const opts = options();
+        const ouverte = !suggest.hidden && opts.length > 0;
+        if (e.key === "ArrowDown") {
+          if (!ouverte) return;
+          e.preventDefault();
+          activer(actif + 1 >= opts.length ? 0 : actif + 1);
+        } else if (e.key === "ArrowUp") {
+          if (!ouverte) return;
+          e.preventDefault();
+          activer(actif <= 0 ? opts.length - 1 : actif - 1);
+        } else if (e.key === "Home" && ouverte && actif >= 0) {
+          e.preventDefault();
+          activer(0);
+        } else if (e.key === "End" && ouverte && actif >= 0) {
+          e.preventDefault();
+          activer(opts.length - 1);
+        } else if (e.key === "Enter") {
+          if (ouverte && actif >= 0) { e.preventDefault(); choisir(opts[actif]._commune); }
+        } else if (e.key === "Escape") {
+          if (ouverte) { e.preventDefault(); fermer(); }
+        }
+      });
+      ville.addEventListener("blur", fermer);
+
+      // Bouton selon le choix d'adhésion.
+      document.querySelectorAll('input[name="nl-adh"]').forEach((r) => r.addEventListener("change", () => {
+        submit.textContent = r.value === "adherent" && r.checked ? "Je m'inscris" : "J'adhère et je m'inscris";
+      }));
+
+      // Erreur : message annoncé (role=status), champ marqué invalide et relié au message, focus dessus.
+      function erreur(champ, texte) {
+        msg.className = "form-msg err";
+        msg.textContent = texte;
+        champ.setAttribute("aria-invalid", "true");
+        champ.setAttribute("aria-describedby", "nl-msg");
+        champ.focus();
+      }
+      [email, ville, consent].forEach((c) => c.addEventListener("input", () => {
+        c.removeAttribute("aria-invalid");
+        c.removeAttribute("aria-describedby");
+      }));
+
+      // Envoi simulé : rien n'est enregistré dans cette maquette.
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        [email, ville, consent].forEach((c) => { c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); });
+        if (!email.value || !email.checkValidity()) return erreur(email, "Indiquez une adresse e-mail valide.");
+        if (!choisie) return erreur(ville, "Choisissez votre ville dans la liste.");
+        if (!consent.checked) return erreur(consent, "Cochez la case pour accepter de recevoir le catalogue.");
+        msg.className = "form-msg ok";
+        const nouveau = document.querySelector('input[name="nl-adh"]:checked').value === "nouveau";
+        msg.textContent = nouveau
+          ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun paiement ni e-mail.)`
+          : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun e-mail n'est envoyé.)`;
+      });
+    })();
   </script>
-  <script src="theme.js?v=1"></script>
+  <script src="theme.js?v=2"></script>
 </body>
 </html>
