@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les Événements de France · Tourisme, culture et loisirs à Avignon</title>
-  <meta name="description" content="Association avignonnaise : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
+  <title>Les Événements de France · Tourisme, culture, loisirs · Avignon, Arles</title>
+  <meta name="description" content="Association du secteur Avignon – Arles : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
   <link rel="canonical" href="https://lesevenementsdefrance.fr/">
   <!-- Une seule adresse pour l'accueil : « /index.html » est remplacé par « / » dans la barre d'adresse. -->
   <script>if (location.pathname.endsWith("/index.html")) history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);</script>
@@ -20,8 +20,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Les Événements de France">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Les Événements de France · Tourisme, culture et loisirs à Avignon">
-  <meta property="og:description" content="Association avignonnaise : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
+  <meta property="og:title" content="Les Événements de France · Tourisme, culture, loisirs · Avignon, Arles">
+  <meta property="og:description" content="Association du secteur Avignon – Arles : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
   <meta property="og:url" content="https://lesevenementsdefrance.fr/">
   <meta property="og:image" content="https://lesevenementsdefrance.fr/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -29,8 +29,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Les Événements de France : logo, ruban multicolore sur fond violet">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Les Événements de France · Tourisme, culture et loisirs à Avignon">
-  <meta name="twitter:description" content="Association avignonnaise : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
+  <meta name="twitter:title" content="Les Événements de France · Tourisme, culture, loisirs · Avignon, Arles">
+  <meta name="twitter:description" content="Association du secteur Avignon – Arles : on met en relation celles et ceux qui organisent des événements, on les organise avec vous et on raconte leurs histoires.">
   <meta name="twitter:image" content="https://lesevenementsdefrance.fr/og-image.png">
   <script type="application/ld+json">
 {
@@ -46,10 +46,10 @@
       "image": "https://lesevenementsdefrance.fr/og-image.png",
       "email": "lesevenementsdefrance@gmail.com",
       "description": "Association loi 1901 qui met en relation les acteurs du tourisme, de la culture et des loisirs, organise des événements et raconte leurs histoires.",
-      "areaServed": {
-        "@type": "City",
-        "name": "Avignon"
-      },
+      "areaServed": [
+        { "@type": "City", "name": "Avignon" },
+        { "@type": "City", "name": "Arles" }
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "3 rue Portail Bienson",
@@ -92,7 +92,7 @@
   <main id="contenu" tabindex="-1">
     <section class="hero">
       <div class="hero-text">
-        <span class="kicker">Association · Tourisme · Culture · Loisirs</span>
+        <span class="kicker">Avignon · Arles · Tourisme · Culture · Loisirs</span>
         <h1>Les événements du territoire français, et <em>les gens qui les font vivre</em>.</h1>
         <p class="lead">
           Associations, organisateurs, bénévoles, artistes, offices de tourisme, lieux :
@@ -127,12 +127,12 @@
         <li class="pillar">
           <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="46" height="40" rx="7"/><path d="M9 27h46M22 8v11M42 8v11"/><path d="M24 40l6 6 11-12" stroke="var(--orange)"/></svg></span>
           <h3>Organiser</h3>
-          <p>On monte des événements avec les acteurs du territoire, et on donne un coup de main à ceux qui se lancent.</p>
+          <p>On monte des événements avec les acteurs d’Avignon, d’Arles et des alentours, et on donne un coup de main à ceux qui se lancent.</p>
         </li>
         <li class="pillar">
           <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 27v10h9l17 12V15L19 27Z"/><path d="M45 24a11 11 0 0 1 0 16M51 17a20 20 0 0 1 0 30" stroke="var(--lime)"/></svg></span>
           <h3>Faire connaître</h3>
-          <p>Portraits, interviews, podcast et newsletter : on raconte ce que vous faites à ceux qui sortent près de chez vous.</p>
+          <p>Portraits, interviews, podcast et newsletter : on raconte ce que vous faites à ceux qui sortent autour d’Avignon et d’Arles.</p>
         </li>
       </ul>
     </section>
@@ -140,8 +140,8 @@
     <section class="block newsletter band" id="newsletter" aria-labelledby="nl-title">
       <div class="newsletter-intro">
       <span class="kicker">Réservé aux adhérents · chaque mois</span>
-      <h2 id="nl-title">Recevez chaque mois le catalogue des sorties à Avignon</h2>
-      <p class="block-intro">Visites, patrimoine, concerts, théâtre, marchés, balades, ateliers : tous les événements à venir que nous recensons à Avignon et aux alentours, réunis dans un PDF à télécharger et mis à jour chaque mois. Les adhérents reçoivent le lien par mail.</p>
+      <h2 id="nl-title">Recevez chaque mois le catalogue des sorties d’Avignon et d’Arles</h2>
+      <p class="block-intro">Visites, patrimoine, concerts, théâtre, marchés, balades, ateliers : tous les événements à venir que nous recensons à Avignon, à Arles et aux alentours, réunis dans un PDF à télécharger et mis à jour chaque mois. Les adhérents reçoivent le lien par mail.</p>
       <div class="membership">
         <p>Votre adhésion aux Événements de France soutient aussi nos portraits, nos interviews et nos podcasts. On vous en donne des nouvelles dans chaque envoi.</p>
         <p class="membership-price">Adhésion annuelle <strong>10 €</strong></p>
@@ -158,7 +158,7 @@
           <div class="field">
             <label for="nl-ville">Votre ville</label>
             <!-- Motif ARIA 1.2 « combobox » sur un champ de saisie avec liste d'autocomplétion : un <select> ne convient pas. -->
-            <input id="nl-ville" type="text" autocomplete="off" placeholder="Avignon, Nîmes, Apt…" required aria-required="true" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nl-suggest" aria-describedby="nl-ville-aide">
+            <input id="nl-ville" type="text" autocomplete="off" placeholder="Avignon, Arles, Tarascon…" required aria-required="true" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nl-suggest" aria-describedby="nl-ville-aide">
             <span class="sr-only" id="nl-ville-aide">Saisissez au moins 2 lettres ou un code postal, puis choisissez une commune dans la liste.</span>
             <!-- [html-validate-disable-next prefer-native-element -- autocomplétion avec saisie libre] -->
             <ul class="suggestions" id="nl-suggest" role="listbox" aria-label="Communes suggérées" hidden></ul>
@@ -426,8 +426,8 @@
         msg.className = "form-msg ok";
         const nouveau = document.querySelector('input[name="nl-adh"]:checked').value === "nouveau";
         msg.textContent = nouveau
-          ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun paiement ni e-mail.)`
-          : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque mois le lien vers le catalogue des sorties à Avignon. (Aperçu : aucun e-mail n'est envoyé.)`;
+          ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque mois le lien vers le catalogue des sorties d’Avignon et d’Arles. (Aperçu : aucun paiement ni e-mail.)`
+          : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque mois le lien vers le catalogue des sorties d’Avignon et d’Arles. (Aperçu : aucun e-mail n'est envoyé.)`;
       });
     })();
   </script>
