@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="home.css?v=3">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
-  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=11">
   <meta name="theme-color" content="#7b2ff7">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
@@ -166,6 +166,20 @@
           </div>
         </div>
 
+        <fieldset class="adhesion" id="nl-catalogues">
+          <legend class="field"><strong>Quel catalogue voulez-vous recevoir&nbsp;?</strong> <span class="hint">(un seul ou les deux)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="nl-cat[]" value="Avignon"><span>Avignon</span></label>
+            <label class="chip"><input type="checkbox" name="nl-cat[]" value="Arles"><span>Arles</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Champ piège contre les robots : invisible pour les visiteurs, laissé vide par eux. -->
+        <div class="nl-piege" aria-hidden="true">
+          <label for="nl-site">Ne pas remplir ce champ</label>
+          <input id="nl-site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
         <fieldset class="adhesion">
           <legend class="field"><strong>Votre adhésion</strong></legend>
           <div class="chips">
@@ -176,7 +190,7 @@
 
         <label class="consent">
           <input type="checkbox" id="nl-consent" required aria-required="true">
-          <span>J'accepte de recevoir chaque mois le catalogue et les nouvelles des Événements de France, réservés aux adhérents. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment avec le lien présent dans chaque e-mail. <a href="confidentialite.html">En savoir plus sur vos données</a>.</span>
+          <span>J'accepte de recevoir chaque mois le catalogue et les nouvelles des Événements de France, réservés aux adhérents. Mon e-mail et ma ville servent uniquement à mon adhésion et à cet envoi. Je peux me désinscrire à tout moment en écrivant à lesevenementsdefrance@gmail.com. <a href="confidentialite.html">En savoir plus sur vos données</a>.</span>
         </label>
 
         <button class="btn" type="submit" id="nl-submit">J'adhère et je m'inscris</button>
@@ -416,18 +430,64 @@
         c.removeAttribute("aria-describedby");
       }));
 
-      // Envoi simulé : rien n'est enregistré dans cette maquette.
-      form.addEventListener("submit", (e) => {
+      // Envoi : enregistré dans Supabase (table inscriptions_newsletter) via /api/inscription,
+      // relais nginx vers la fonction inscrire_newsletter (POST uniquement, la liste n'est pas lisible).
+      const cases = Array.from(document.querySelectorAll('input[name="nl-cat[]"]'));
+      const piege = document.getElementById("nl-site");
+      cases.forEach((c) => c.addEventListener("change", () => {
+        cases.forEach((x) => { x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); });
+      }));
+      const nomsCatalogues = (liste) => liste.length === 2 ? "d’Avignon et d’Arles" : (liste[0] === "Arles" ? "d’Arles" : "d’Avignon");
+      let envoiEnCours = false;
+
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        [email, ville, consent].forEach((c) => { c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); });
+        if (envoiEnCours) return;
+        [email, ville, consent, ...cases].forEach((c) => { c.removeAttribute("aria-invalid"); c.removeAttribute("aria-describedby"); });
         if (!email.value || !email.checkValidity()) return erreur(email, "Indiquez une adresse e-mail valide.");
         if (!choisie) return erreur(ville, "Choisissez votre ville dans la liste.");
+        const catalogues = cases.filter((c) => c.checked).map((c) => c.value);
+        if (!catalogues.length) return erreur(cases[0], "Choisissez au moins un catalogue : Avignon, Arles ou les deux.");
         if (!consent.checked) return erreur(consent, "Cochez la case pour accepter de recevoir le catalogue.");
-        msg.className = "form-msg ok";
-        const nouveau = document.querySelector('input[name="nl-adh"]:checked').value === "nouveau";
-        msg.textContent = nouveau
-          ? `Presque fini ! Vous allez être redirigé vers le paiement de l'adhésion. Une fois réglée, vous recevrez chaque mois le lien vers le catalogue des sorties d’Avignon et d’Arles. (Aperçu : aucun paiement ni e-mail.)`
-          : `Merci ! On vérifie votre adhésion avec ${email.value}, puis vous recevrez chaque mois le lien vers le catalogue des sorties d’Avignon et d’Arles. (Aperçu : aucun e-mail n'est envoyé.)`;
+
+        const adhesion = document.querySelector('input[name="nl-adh"]:checked').value;
+        envoiEnCours = true;
+        submit.disabled = true;
+        msg.className = "form-msg";
+        msg.textContent = "Envoi en cours…";
+        try {
+          const r = await fetch("/api/inscription", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              p_email: email.value.trim(),
+              p_ville: choisie.nom,
+              p_code_postal: (choisie.codesPostaux && choisie.codesPostaux[0]) || null,
+              p_departement: choisie.codeDepartement || null,
+              p_catalogues: catalogues,
+              p_adhesion: adhesion,
+              p_consentement: consent.checked,
+              p_piege: piege ? piege.value : "",
+            }),
+          });
+          if (r.status === 429) throw new Error("trop");
+          if (!r.ok) throw new Error(String(r.status));
+          msg.className = "form-msg ok";
+          msg.textContent = adhesion === "nouveau"
+            ? `Merci, votre inscription est enregistrée ! Vous recevrez chaque mois le catalogue des sorties ${nomsCatalogues(catalogues)}. Pour finaliser votre adhésion (10 €), nous vous écrivons à ${email.value.trim()}.`
+            : `Merci, votre inscription est enregistrée ! On vérifie votre adhésion avec ${email.value.trim()}, puis vous recevrez chaque mois le catalogue des sorties ${nomsCatalogues(catalogues)}.`;
+          form.reset();
+          choisie = null;
+          submit.textContent = "J'adhère et je m'inscris";
+        } catch (err) {
+          msg.className = "form-msg err";
+          msg.textContent = err.message === "trop"
+            ? "Trop d'envois en peu de temps. Patientez une minute, puis réessayez."
+            : "L'inscription n'a pas pu être enregistrée. Vérifiez votre connexion et réessayez, ou écrivez-nous à lesevenementsdefrance@gmail.com.";
+        } finally {
+          envoiEnCours = false;
+          submit.disabled = false;
+        }
       });
     })();
   </script>
