@@ -659,3 +659,6 @@ main + .site-footer { margin-top: clamp(2rem, 5vw, 4rem); }
   .pod-eq span:nth-child(3n) { transform: scaleY(0.7); }
   .marquee-toggle { display: none; }
 }
+
+/* Formulaire d'inscription : champ piège anti-robots, hors de l'écran (ni visible, ni lu). */
+.nl-piege { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
