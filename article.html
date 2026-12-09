@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="home.css?v=2">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=outfit:400,500,600,700,800|source-serif-4:400,400i,600&display=swap">
-  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="theme.css?v=12">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#7b2ff7">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -55,9 +55,13 @@
       <h1 id="a-titre">Article</h1>
       <p class="article-meta" id="a-meta"></p>
 
+      <div id="a-photo"></div>
+
       <p><strong id="a-chapo"></strong></p>
 
       <div id="a-corps"></div>
+
+      <div id="a-sources"></div>
 
       <div class="article-share">
         <p class="hint">Vous aussi, vous avez une histoire à raconter ?</p>
@@ -77,7 +81,7 @@
 
   <script src="app.js"></script>
   <script src="contenus.js?v=10"></script>
-  <script src="articles.js?v=1"></script>
+  <script src="articles.js?v=2"></script>
   <script>
     // Affiche l'article demandé (article.html?a=<slug>) à partir d'articles.js.
     // Article inconnu, ou aucun article publié : retour à la liste.
@@ -94,6 +98,8 @@
       document.getElementById("a-meta").innerHTML = metaArticle(a);
       document.getElementById("a-chapo").textContent = a.chapo || "";
       document.getElementById("a-corps").innerHTML = articleCorpsHTML(a);
+      document.getElementById("a-photo").innerHTML = articlePhotoHTML(a);
+      document.getElementById("a-sources").innerHTML = articleSourcesHTML(a);
     }
   </script>
   <script src="theme.js?v=2"></script>
