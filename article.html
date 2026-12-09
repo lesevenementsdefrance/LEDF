@@ -81,14 +81,17 @@
 
   <script src="app.js"></script>
   <script src="contenus.js?v=10"></script>
-  <script src="articles.js?v=2"></script>
+  <script src="articles.js?v=3"></script>
   <script>
-    // Affiche l'article demandé (article.html?a=<slug>) à partir d'articles.js.
-    // Article inconnu, ou aucun article publié : retour à la liste.
+    // Ancienne adresse article.html?a=<slug> : chaque article a désormais sa page fixe
+    // articles/<slug>.html (générée par outils/generer-articles.js), vers laquelle on redirige.
+    // Ce fichier sert aussi de gabarit à ces pages. Article inconnu : retour à la liste.
     const slug = new URLSearchParams(location.search).get("a");
     const a = ARTICLES.find((x) => x.slug === slug);
     if (!a) {
       location.replace("articles.html");
+    } else if (location.protocol !== "file:") {
+      location.replace(`/articles/${encodeURIComponent(a.slug)}.html`);
     } else {
       document.title = `${a.titre} – Les Événements de France`;
       const metaDesc = document.querySelector('meta[name="description"]');
