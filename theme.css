@@ -662,3 +662,15 @@ main + .site-footer { margin-top: clamp(2rem, 5vw, 4rem); }
 
 /* Formulaire d'inscription : champ piège anti-robots, hors de l'écran (ni visible, ni lu). */
 .nl-piege { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* Articles : photo de carte, photo d'article et sources. */
+.card-visual.card-photo { background: var(--cream-deep, #ebe2d0); }
+.card-visual.card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-visual.card-photo .card-format { z-index: 1; }
+.article-photo { margin: 0 0 1.75rem; }
+.article-photo img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: cover; border-radius: var(--radius); }
+.article-photo figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); }
+.article-sources { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 2px solid var(--line); font-size: 0.9rem; }
+.article-sources h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+.article-sources ul { margin: 0; padding-left: 1.1rem; }
+.article-sources li { margin: 0.25rem 0; }
