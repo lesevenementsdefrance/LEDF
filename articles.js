@@ -20,6 +20,7 @@
 //     src: "images/articles/mon-image.jpg",
 //     alt: "Description de l'image pour les personnes qui ne la voient pas",
 //     legende: "Légende et crédit, ex. « Photo : Prénom N. »",
+//     partage: "images/articles/mon-image-partage.jpg", // facultatif : version 1200 × 630 pour Facebook, WhatsApp…
 //   },
 //   corps: [                                // le texte, bloc par bloc
 //     { type: "p", texte: "Un paragraphe." },
@@ -33,6 +34,10 @@
 //
 // Le texte est affiché tel quel (pas de HTML) : les caractères < > & sont sans danger.
 // Les images placées dans le dossier images/ sont déployées automatiquement (deploy.yml).
+//
+// Après chaque ajout ou modification d'article, lancez : node outils/generer-articles.js
+// Il crée la page articles/<slug>.html (lue par Facebook, WhatsApp, Google) et met à jour sitemap.xml.
+// La vérification automatique de GitHub refuse une PR dont les pages ne sont pas à jour.
 
 const ARTICLES = [
   {
@@ -49,6 +54,7 @@ const ARTICLES = [
       src: "images/articles/noel-avignon-2026.jpg",
       alt: "Un grand sapin illuminé de boules rouges et dorées, la nuit, devant la façade du Palais des Papes à Avignon.",
       legende: "Le grand sapin de la place du Palais, face au Palais des Papes. Photo : Les Événements de France.",
+      partage: "images/articles/noel-avignon-2026-partage.jpg",
     },
     corps: [
       { type: "p", texte: "Il suffit de lever les yeux vers la façade du Palais des Papes pour comprendre que les fêtes ont commencé : un immense sapin illuminé y veille sur la place du Palais. Depuis le 28 novembre, Avignon a allumé ses illuminations et déroule un programme de Noël qui court jusqu’au 3 janvier 2027, du centre historique jusqu’à Montfavet." },
@@ -113,9 +119,9 @@ function articleCarteHTML(a) {
   const photo = photoValide(a);
   return `
     <li class="card">
-      <a href="article.html?a=${encodeURIComponent(a.slug)}">
+      <a href="/articles/${encodeURIComponent(a.slug)}.html">
         <div class="card-visual ${photo ? "card-photo" : echapper(a.visuel || "v2")}" aria-hidden="true">
-          ${photo ? `<img src="${echapper(photo.src)}" alt="" loading="lazy" decoding="async">` : ""}
+          ${photo ? `<img src="/${echapper(photo.src)}" alt="" loading="lazy" decoding="async">` : ""}
           ${a.rubrique ? `<span class="card-format">${echapper(a.rubrique)}</span>` : ""}
         </div>
         <div class="card-body">
@@ -141,7 +147,7 @@ function articlePhotoHTML(a) {
   if (!photo) return "";
   return `
     <figure class="article-photo">
-      <img src="${echapper(photo.src)}" alt="${echapper(photo.alt)}" width="1200" height="1600" decoding="async">
+      <img src="/${echapper(photo.src)}" alt="${echapper(photo.alt)}" width="1200" height="1600" decoding="async">
       ${photo.legende ? `<figcaption>${echapper(photo.legende)}</figcaption>` : ""}
     </figure>`;
 }
